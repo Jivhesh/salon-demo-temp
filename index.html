@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>GrowthDesk · Salon messages</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142c3c;--green:#106347;--border:#d8e1df;--muted:#506370;--lime:#d6f49f;--pale:#eaf6ef}
+body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:white}nav,main{max-width:1020px;margin:auto;padding:0 22px}
+nav,.brand,.row,.caption,.foot,.dial,.selectButton,.cluster,.action,.clock{display:flex;align-items:center;gap:10px}
+nav,.row,.caption,.foot{justify-content:space-between}nav{min-height:68px}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.8px}.clock{font-size:14px;gap:8px;color:var(--lime);font-weight:550;font-variant-numeric:tabular-nums}
+.clock:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}main{padding-block:28px}
+h1,h2,p{margin:0}h1{font:500 clamp(34px,4.2vw,44px)/1.1 Georgia,serif;letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.5px;font-weight:675}
+.row{margin-bottom:22px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);margin-bottom:6px}
+button,a,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{background:white;border:1px solid var(--border);border-radius:10px;min-height:44px;line-height:1.15;font-weight:560;font-size:14px;padding:9px 13px}
+button:hover{background:#f1f6f4;border-color:#97b7a5}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7bb59c;outline-offset:2px}
+form{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:20px;align-items:start}
+.panel{background:white;padding:23px;border:1px solid var(--border);border-radius:18px;box-shadow:0 3px 9px #162f3f08;min-width:0}
+.caption{margin-bottom:16px}.step{font-size:12px;border-radius:20px;padding:5px 10px;background:var(--pale);color:var(--green);font-weight:650}
+label,.label{display:block;color:#344d59;font-size:14px;font-weight:590;margin:0 0 6px}
+.field+.field{margin-top:13px}
+input,textarea{display:block;width:100%;min-width:0;min-height:46px;max-width:100%;background:#fff;line-height:1.3;padding:10px 12px;border-radius:10px;border:1px solid #c6d3d1}
+input::placeholder,textarea::placeholder{color:#74848a;opacity:1}textarea{resize:vertical;min-height:95px}
+.dial{border:1px solid #c6d3d1;border-radius:10px;gap:0}.dial span{padding-inline:13px;border-right:1px solid var(--border);color:var(--muted);font-weight:550}.dial input{border:none;min-height:44px}
+.divider{border-top:1px solid #e1e7e4;padding-top:20px;margin:20px 0 13px}
+.twocol,.choices,.quick{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:minmax(0,1.19fr) minmax(0,1fr)}
+.twocol>div{min-width:0}input[type=date],input[type=time]{padding:9px 7px;font-size:15px;appearance:none;-webkit-appearance:none}
+#day{font-size:14px;font-weight:650;color:var(--green);letter-spacing:0}
+.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}.quick button{padding:8px 1px;font-size:13px;min-height:40px}.quick button[aria-pressed=true]{background:var(--pale);color:var(--green);border-color:#87bf9f}
+.cluster{gap:7px;justify-content:center}.subtle{border:none;background:transparent;color:var(--green);padding-inline:0;font-weight:620}.subtle:hover{background:transparent;text-decoration:underline}
+svg{display:block;flex:none}.selectButton{padding:11px 12px;min-height:47px;justify-content:flex-start;text-align:left;font-size:14px;gap:9px;overflow-wrap:anywhere}.selectButton svg{color:#637d81}.selectButton[aria-pressed=true]{color:#0d583e;background:#e3f4e9;border-color:#26865c;box-shadow:inset 0 0 0 .5px #26865c}.selectButton[aria-pressed=true] svg{color:#106347}
+#extra{margin-top:15px}#extra:empty{margin-top:0}
+#preview{margin-top:17px;scroll-margin-block:18px}
+#previewTitle{color:var(--green);font-weight:650;font-size:14px;margin-bottom:7px}
+#previewText{background:#eaf6ef;color:#163c30;line-height:1.47;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 15px;border-radius:3px 15px 15px}
+.help{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px}.action{width:100%;justify-content:center;margin-top:18px;font-size:16px;min-height:53px;font-weight:630;background:var(--green);color:white;border:1px solid var(--green);border-radius:12px;text-decoration:none}.action:hover{background:#084b35}.action:disabled{opacity:.62;cursor:default}.foot{font-size:13px;color:var(--muted);margin-top:10px;gap:5px;flex-wrap:wrap}.foot .subtle{font-size:13px;min-height:36px}
+#status{font-size:14px;color:var(--green);margin-top:10px}#status:empty{margin:0}#status.error,#calStatus.error{color:#a7351c}
+#calendar{margin-top:6px}#calStatus{margin:0}#size{font-size:12px;color:var(--muted);font-weight:500}
+#progress{margin-top:12px;background:#f3f7f4;border-radius:10px;padding:13px;font-size:14px}#progress .cluster{justify-content:start;flex-wrap:wrap;margin-top:8px}#progress button{padding:9px 11px;min-height:40px}
+[hidden]{display:none!important}
+@media(max-width:850px){nav,main{padding-inline:16px}form{gap:12px}.panel{padding:17px}.selectButton{padding:10px 8px;gap:6px}.choices{gap:7px}}
+@media(max-width:720px){nav,main{padding-inline:14px}nav{min-height:58px}.brand{font-size:20px;gap:8px}.clock{font-size:13px}main{padding-block:19px}.eyebrow{font-size:11px}.row{margin-bottom:15px}h1{font-size:32px}h2{font-size:18px}.panel{padding:16px;border-radius:15px}.caption{margin-bottom:12px}.divider{margin:16px 0 10px;padding-top:15px}form{grid-template-columns:minmax(0,1fr)}.quick{margin-top:9px}.quick button{min-height:42px}.selectButton{font-size:13.5px;min-height:48px}.field+.field{margin-top:11px}.row button{padding-inline:11px;font-size:13px}.twocol input{font-size:16px}.help{font-size:13px}.row svg{display:none}.foot{font-size:12px}}
+@media(max-width:360px){.panel{padding:13px}nav,main{padding-inline:10px}.selectButton{font-size:13px}.selectButton svg{width:16px}.quick button{font-size:12px}.twocol input{font-size:14px}.row{gap:5px}h1{font-size:28px}}
+.contactsNav,.savebar,.bookTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.contactsNav{justify-content:end}.contactsNav button:first-child,.savebar button:first-child,.bookTools button:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+.savebar{margin:15px 0 0;display:grid;grid-template-columns:auto auto auto;gap:7px}
+.savebar button{font-size:14px;padding:9px 7px}
+#saveMsg,.result{font-size:14px;color:var(--green);margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}
+#saveMsg:empty,.result:empty{display:none}
+#saveMsg.error,.result.error{color:#a7351c}
+dialog{width:min(540px,calc(100% - 24px));max-height:90vh;max-height:90dvh;padding:22px;overflow:auto;border:1px solid var(--border);border-radius:18px;color:var(--ink);box-shadow:0 22px 90px #07233738}
+dialog::backdrop{background:#0d223b80}
+dialog .caption{margin-bottom:13px;gap:12px}
+dialog textarea{min-height:142px}
+dialog .bookTools{margin:13px 0}
+dialog h2{font-size:21px;line-height:1.15}
+dialog p,dialog label{overflow-wrap:anywhere}
+dialog .hint{font-size:14px;color:var(--muted);margin:10px 0}
+#records{max-height:42vh;overflow:auto;overscroll-behavior:contain}
+.record{border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:6px 0}
+.record>button:first-child{min-width:0;flex:1;padding:10px 7px;border:none;text-align:left;line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.record span{display:block;overflow-wrap:anywhere}
+.record strong{font-size:16px;display:block}
+.record small{font-size:13px;color:var(--muted);font-weight:450;display:block}
+.record .load{color:var(--green);font-size:13px;white-space:nowrap}
+.remove{color:#9a3b27;background:transparent;border:none;font-size:13px}
+#savedCount{color:var(--green);font-weight:650}
+#batchPhone{min-height:142px}
+@media(max-width:720px){.row{display:block;margin-bottom:12px}.contactsNav{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.row .contactsNav button{padding:8px 6px;font-size:14px}.row .contactsNav svg{display:block}.savebar button{font-size:13px;padding:9px 5px}dialog{padding:15px}h1{font-size:32px}.bookTools button{padding-inline:9px}}
+@media(max-width:355px){.savebar{grid-template-columns:1fr 1fr}.savebar #multiple{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d9f2a0"/><path d="M8 23v-4m8 4v-9m8 9V8" stroke="#172b3c" stroke-width="4" stroke-linecap="round"/></svg>GrowthDesk</div><div class="clock" id="clock"></div></nav></header>
+<main>
+<div class="row"><div><div class="eyebrow">Salon desk</div><h1>WhatsApp message</h1></div><div class="contactsNav"><button type="button" id="showList">Customers (0)</button><button id="next" class="cluster" type="button"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h14M8 1v14"/></svg>New customer</button></div></div>
+<form id="form" autocomplete="off" novalidate>
+<section class="panel">
+<div class="caption"><h2>Customer details</h2><span class="step">India · +91</span></div>
+<div class="field"><label for="shop">Salon name</label><input id="shop" list="salonNames" maxlength="64" placeholder="Enter salon name" required></div>
+<div class="field"><label for="customer">Customer name</label><input id="customer" maxlength="56" placeholder="Enter first name" required></div>
+<div class="field"><label for="phone">WhatsApp number</label><div class="dial"><span>+91</span><input type="tel" id="phone" inputmode="tel" maxlength="22" placeholder="10-digit mobile number" required></div></div>
+<div class="savebar"><button type="button" id="saveOne">Save</button><button type="button" id="saveNext">Save &amp; next</button><button type="button" id="multiple">Add multiple</button></div>
+<p id="saveMsg" role="status"></p>
+<div class="caption divider"><h2>Date &amp; time</h2><span id="day"></span></div>
+<div class="twocol"><div><label for="date">Date</label><input type="date" id="date" min="1900-01-01" max="9999-12-31" required></div><div><label for="time">Time · IST</label><input type="time" id="time" step="60" required></div></div>
+<div class="quick" aria-label="Quick time settings"><button type="button" data-time="0">Now</button><button type="button" data-time="15">+15 min</button><button type="button" data-time="30">+30 min</button><button type="button" data-time="60">+1 hour</button><button type="button" data-day="0">Today</button><button type="button" data-day="1">Tomorrow</button><button type="button" data-day="7">+1 week</button><button type="button" data-day="28">+4 weeks</button></div>
+<div id="timeHelp" class="help"></div>
+<button id="calendar" class="subtle cluster" type="button"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-9 2v6m-3-3h6"/></svg>Save calendar reminder</button>
+<p class="help" id="calStatus" role="status"></p>
+</section>
+<section class="panel">
+<div class="caption"><h2>Choose a message</h2><span class="step">Hinglish</span></div>
+<div class="choices" id="choices" role="group" aria-label="Message type"></div>
+<div id="extra"></div>
+<section id="preview" aria-labelledby="previewTitle">
+<h2 id="previewTitle">Message preview</h2>
+<p id="previewText" aria-live="polite" aria-atomic="true" dir="auto"></p>
+</section>
+<button class="action" id="open" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 11.5a9.5 9.5 0 0 1-14.1 8.3L2 21.5l1.7-5.1A9.5 9.5 0 1 1 21.5 11.5Z"/><path d="M7.9 7.1c-2.1 2.7 3.9 9.3 7.2 9.1.8 0 1.6-.9 1.7-1.8l-2.7-1.5-1.1 1.2a9 9 0 0 1-3.1-3.3l1-1.2-1.3-2.9Z" fill="currentColor" stroke-width=".7"/></svg>Open WhatsApp</button>
+<div id="status" role="status"></div>
+<div class="foot"><span>Tap Send in WhatsApp.</span><button class="subtle" type="button" id="copy">Copy message</button></div>
+<div id="progress" hidden><div id="question"></div><div class="cluster"><button type="button" id="yes"></button><button type="button" id="no"></button></div></div>
+</section>
+</form>
+<datalist id="salonNames"></datalist><dialog id="book" aria-labelledby="bookTitle">
+<div class="caption"><h2 id="bookTitle">Saved customers</h2><button type="button" id="closeBook">Close</button></div>
+<label for="bookShop">Salon name</label>
+<input id="bookShop" maxlength="64" placeholder="Enter salon name" list="salonNames" autocomplete="off">
+<div id="lookup">
+<div class="bookTools"><button type="button" id="pasteMany">Add multiple</button><button id="csv" type="button">Export CSV</button></div>
+<label for="search">Find a customer</label><input type="search" id="search" placeholder="Search by name or number" autocomplete="off">
+<p id="savedCount" class="hint" role="status"></p>
+<div id="records"></div>
+</div>
+<div id="pasteBlock" hidden>
+<p class="hint">Paste one person per line, or choose a CSV. You can paste two columns from a spreadsheet. Existing numbers are skipped.</p>
+<label for="batchPhone">Name and mobile number</label>
+<textarea id="batchPhone" autocomplete="off" spellcheck="false" placeholder="Aman, 9XXXXXXXXX&#10;Riya Sharma, 8XXXXXXXXX"></textarea>
+<div class="bookTools"><button type="button" id="fillBatch">Save list</button><button type="button" id="fileTrigger">Choose CSV</button><button type="button" id="goList">View list</button></div>
+<input type="file" hidden id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/plain">
+</div>
+<p id="bookMsg" class="result" role="status"></p>
+<p class="help">Saved only in this browser on this device. Clearing browser data can erase the list. Keep any CSV backup private.</p>
+</dialog>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const pad=x=>String(x).padStart(2,'0')
+const offset=330*60000
+const toLocal=(now=Date.now())=>new Date(now+offset)
+function localSelected(){
+ const d=$('date').value,t=$('time').value
+ if(!d||!t||!$('date').validity.valid||!$('time').validity.valid)return null
+ const v=new Date(d+'T'+t+':00Z')
+ return Number.isFinite(v.valueOf())?v:null
+}
+function timeStr(d){return (d.getUTCHours()%12||12)+':'+pad(d.getUTCMinutes())+' '+(d.getUTCHours()<12?'AM':'PM')}
+function dayName(d){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()]}
+const shortDate=d=>d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]
+const formatDate=d=>dayName(d)+', '+shortDate(d)+' '+d.getUTCFullYear()
+const indiaNumber=value=>{
+ const v=value.trim().replace(/[\s()-]/g,'')
+ return /^(?:\+?91|0)?[6-9]\d{9}$/.test(v)?'91'+v.slice(-10):''
+}
+function googleLink(s){
+ try{
+ const u=new URL(s),host=u.hostname
+ if(u.protocol!=='https:'||u.username||u.password||u.port||u.pathname==='/')return false
+ if(['g.page','maps.app.goo.gl','share.google','search.google.com','maps.google.com','maps.google.co.in','business.google.com'].includes(host))return true
+ return ['google.com','www.google.com','google.co.in','www.google.co.in','goo.gl'].includes(host)&&/^\/maps(?:\/|$)/.test(u.pathname)
+ }catch{return false}
+}
+const options=[
+ ['hair','Haircut reminder','M9 9 21 21M9 15 21 3M5.5 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5.5 14a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',({shop})=>shop+' se aapka haircut reminder hai. Is hafte haircut karwana ho toh apna din aur time bata dijiye. Hum slot check karke batayenge.'],
+ ['review','Google review','m12 3 3 6 6.6 1-4.8 4.6 1.1 6.4-5.9-3.1L6.1 21l1.1-6.4L2.4 10 9 9Z',({shop,extra})=>shop+' aane ke liye shukriya! Aapka experience kaisa raha? Apna honest review Google par yahan share kar sakte hain.\n'+extra,['Google review link','Paste the salon’s Google review link','url']],
+ ['confirm','Booking confirmed','M3 6h18v15H3zM7 3v5m10-5v5M3 11h18m-12 5 2 2 4-4',({shop,when})=>shop+' mein aapki booking '+when+' ke liye confirm hai. Time badalna ho toh yahin reply kar dijiye.',null,'Booking'],
+ ['appointment','Appointment','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',({shop,when})=>shop+' mein aapki appointment '+when+' par hai. Aap aa paayenge? Confirm karne ya time badalne ke liye reply kar dijiye.',null,'Appointment'],
+ ['slot','Available slot','M5 19H3V5h18v14h-6l-5 3v-3H5ZM8 12h8m-4-4v8',({shop,when})=>shop+' mein '+when+' ka slot khaali hai. Agar aapko yeh time theek lage toh reply kar dijiye. Hum booking confirm kar denge.',null,'Open slot'],
+ ['missed','Missed visit','M3 12a9 9 0 1 1 3 6M3 5v7h7m2-5v5l4 2',({shop})=>shop+' mein aapse pichhli appointment par mulaqat nahi ho paayi. Koi baat nahi! Dobara booking ke liye kaunsa din aur time aapko theek rahega?'],
+ ['beard','Beard trim','M4 4v9c0 4 4 8 8 8s8-4 8-8V4M4 8l4 4 4-2 4 2 4-4M10 15h4',({shop})=>shop+' se aapka beard trim reminder hai. Trim ya shaping ke liye aana ho toh apna preferred time bata dijiye.'],
+ ['thanks','Thank you','M12 21 3.8 12.6C-1 6 7 1 12 7c5-6 13-1 8.2 5.6Z',({shop})=>shop+' aane ke liye bahut shukriya! Aapko service kaisi lagi? Agar hum kuch aur behtar kar sakte hain toh zaroor batayiyega.'],
+ ['offer','Special offer','M3 3h9l10 10-9 9L3 12ZM8 8h.01M9 16l7-7',({shop,extra})=>shop+' mein aapke liye ek offer hai.\n'+extra+'\nDetails ya booking ke liye yahin reply karein.',['Offer details and validity','E.g. Haircut ke saath beard trim ₹299 mein, Sunday tak','text']],
+ ['new','New service','M10 3 8 10l-6 2 6 2 2 7 2-7 6-2-6-2ZM19 2v6m-3-3h6',({shop,extra})=>shop+' mein ab '+extra+' bhi available hai. Iske baare mein aur jaanna ho ya appointment leni ho toh reply kar dijiye.',['Service name','E.g. Head massage','text']],
+ ['price','Price update','M5 4h14M5 9h14M7 4c11 0 11 10 0 10h-1l9 7',({shop,extra})=>shop+' ki updated rates aapke saath share kar rahe hain.\n'+extra+'\nKoi sawaal ho toh yahin pooch lijiye.',['Service, price and start date','E.g. 1 January se haircut ₹200','text']],
+ ['custom','Write your own','m4 16 12-12 4 4-12 12-5 1Zm9-9 4 4',({extra})=>extra,['Your message','Type the full message. Use {name}, {salon}, {date} or {time} if needed.','textarea']]
+]
+let active=options[0],live=true,stage='new',busy=false
+const fields={}
+function data(){
+ const date=localSelected()
+ return {name:$('customer').value.trim(),shop:$('shop').value.trim(),phone:indiaNumber($('phone').value),when:date?formatDate(date)+' ko '+timeStr(date):'',extra:($('detail')?.value||'').trim(),date}
+}
+function message(d){
+ const body=active[3](d)
+ if(active[0]==='custom')return body.replace(/\{(name|salon|date|time)\}/gi,(_,key)=>({name:d.name,salon:d.shop,date:d.date?formatDate(d.date):'[date]',time:d.date?timeStr(d.date):'[time]'})[key.toLowerCase()])
+ const stop=['offer','new','price','hair','beard','slot'].includes(active[0])?'\n\nAise messages band karne ke liye STOP likhein.':''
+ return 'Namaste '+d.name+'! '+body+stop
+}
+function renderPreview(){
+ const d=data()
+ d.name||='[customer name]'
+ d.shop||='[salon name]'
+ d.when||='[date and time]'
+ if(!d.extra&&active[4]&&active[0]!=='custom')d.extra='['+active[4][0]+']'
+ const text=message(d)||'Type your message above to see it here.'
+ const out=$('previewText')
+ if(out.textContent!==text)out.textContent=text
+}
+function status(text,err=false){$('status').textContent=text;$('status').className=err?'error':''}
+function clearState(){stage='new';$('progress').hidden=true;status('');$('calStatus').textContent=''}
+function updateTime(){
+ renderPreview()
+ const d=localSelected();$('day').textContent=d?dayName(d):'Choose a date'
+ $('timeHelp').textContent=active[5]&&d?active[5]+' · '+shortDate(d)+' '+d.getUTCFullYear()+' at '+timeStr(d):'Set a calendar reminder for yourself. WhatsApp opens immediately.'
+ document.querySelector('[data-time="0"]').setAttribute('aria-pressed',String(live))
+}
+function setDate(d){
+ if(d.getUTCFullYear()>9999||d.getUTCFullYear()<1900)return
+ const s=d.toISOString();$('date').value=s.slice(0,10);$('time').value=s.slice(11,16);updateTime()
+}
+function tick(){
+ const now=toLocal()
+ $('clock').textContent=shortDate(now)+' · '+timeStr(now)+' IST'
+ if(live&&document.activeElement!==$('date')&&document.activeElement!==$('time'))setDate(now)
+}
+for(const b of document.querySelectorAll('.quick button'))b.onclick=()=>{
+ let d=localSelected()||toLocal();const time=b.dataset.time,day=b.dataset.day
+ live=time==='0'
+ if(live)d=toLocal()
+ else if(time)d.setUTCMinutes(d.getUTCMinutes()+Number(time))
+ else if(day==='0'||day==='1'){let today=toLocal();today.setUTCDate(today.getUTCDate()+Number(day));today.setUTCHours(d.getUTCHours(),d.getUTCMinutes());d=today}
+ else d.setUTCDate(d.getUTCDate()+Number(day))
+ setDate(d);clearState()
+}
+function select(kind){
+ if($('detail'))fields[active[0]]=$('detail').value
+ active=kind
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.dataset.key===kind[0]))
+ $('extra').replaceChildren()
+ if(kind[4]){
+ const [title,placeholder,type]=kind[4];const label=document.createElement('label');label.htmlFor='detail';label.textContent=title
+ const input=document.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')input.type=type
+ input.placeholder=placeholder;input.id='detail';input.value=fields[kind[0]]||'';input.maxLength=type==='text'?160:650
+ input.required=true;$('extra').append(label,input)
+ }
+ clearState();updateTime()
+}
+for(const kind of options){
+ const button=document.createElement('button');button.type='button';button.dataset.key=kind[0];button.className='selectButton'
+ button.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+kind[2]+'"/></svg>'
+ button.append(document.createTextNode(kind[1]));button.onclick=()=>{
+  select(kind)
+  const box=$('preview')
+  if(box.scrollIntoView)box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ };$('choices').append(button)
+}
+function bad(id,text){const f=$(id);status(text,true);f.focus();f.setCustomValidity(text);f.reportValidity();f.setCustomValidity('');return null}
+function validate(needPhone){
+ tick();const d=data()
+ if(!d.shop)return bad('shop','Enter the salon name.')
+ if(!d.name)return bad('customer','Enter the customer’s name.')
+ if(needPhone&&!d.phone)return bad('phone','Enter a 10-digit Indian mobile number, with or without +91.')
+ if(!d.date)return bad($('date').value&&$('date').validity.valid?'time':'date','Choose a valid date and time.')
+ if(active[4]&&!d.extra)return bad('detail','Please fill in '+active[4][0].toLowerCase()+'.')
+ if(active[0]==='review'&&!googleLink(d.extra))return bad('detail','Use the salon’s Google review or Maps link beginning with https://')
+ return d
+}
+function report(next){
+ stage=next;$('progress').hidden=next==='new';if(next==='new')return
+ const steps={pending:['Did you send the message in WhatsApp?','I sent it','Didn’t send'],sent:['Marked sent by you. Delivery is unknown.','Record booking','Undo'],booked:['Booking recorded for this visit.','Record paid visit','Undo'],paid:['Paid visit marked for this session.','New customer','Undo']}
+ const [q,y,n]=steps[stage];$('question').textContent=q;$('yes').textContent=y;$('no').textContent=n
+}
+$('form').oninput=e=>{if(e.target.id==='date'||e.target.id==='time'){live=false;updateTime()}else renderPreview();clearState()}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(busy)return
+ if(stage!=='new'){status('Use the controls below to update this message before opening it again.',true);return}
+ const d=validate(true);if(!d)return
+ busy=true;live=false;updateTime();$('open').disabled=true
+ const url='https://wa.me/'+d.phone+'?text='+encodeURIComponent(message(d))
+ const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link)
+ status('If WhatsApp didn’t open, choose “Didn’t send” or copy the message.');report('pending')
+ link.click();link.remove()
+ setTimeout(()=>{busy=false;$('open').disabled=false},800)
+}
+$('yes').onclick=e=>{
+ if(e.detail>1)return
+ if(stage==='paid')return startNew()
+ status('');report(({pending:'sent',sent:'booked',booked:'paid'})[stage]||'new')
+}
+$('no').onclick=()=>{status('');report(({pending:'new',sent:'new',booked:'sent',paid:'booked'})[stage]||'new')}
+$('copy').onclick=async()=>{
+ const d=validate(false);if(!d)return
+ const text=message(d)
+ try{await navigator.clipboard.writeText(text);status('Message copied.')}catch{
+ const temp=document.createElement('textarea');temp.value=text;temp.style.position='fixed';temp.style.left='-9999px';document.body.append(temp);temp.select();let ok=false;try{ok=document.execCommand('copy')}catch{}temp.remove();status(ok?'Message copied.':'Copy is unavailable in this browser. Use Open WhatsApp.',!ok)}
+}
+function icsSafe(value){return value.replace(/\\/g,'\\\\').replace(/[\r\n]+/g,' ').replace(/[,;]/g,s=>'\\'+s)}
+function utcStamp(ms){return new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z'}
+function fold(line){let text='',len=0;for(const c of line){let n=new TextEncoder().encode(c).length;if(len+n>74){text+='\r\n ';len=1}text+=c;len+=n}return text}
+$('calendar').onclick=()=>{
+ const d=data()
+ const cal=$('calStatus');cal.className='help error'
+ if(!d.name)return bad('customer','Enter the customer’s name first.')
+ if(!d.date||d.date.valueOf()-offset<=Date.now()){cal.textContent='Pick a future time to save a calendar reminder.';return}
+ const start=d.date.valueOf()-offset
+ const summary=icsSafe(active[1]+' • '+d.name+(d.shop?' • '+d.shop:''))
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GrowthDesk//Salon//EN','BEGIN:VEVENT','UID:'+Date.now()+'-'+Math.random().toString(36).slice(2)+'@growthdesk.local','DTSTAMP:'+utcStamp(Date.now()),'DTSTART:'+utcStamp(start),'DTEND:'+utcStamp(start+600000),'SUMMARY:'+summary,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+summary,'END:VALARM','END:VEVENT','END:VCALENDAR']
+ const blob=new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Salon-reminder.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ cal.className='help';cal.textContent='Open Salon-reminder.ics in your calendar to finish. You still send the message manually.'
+}
+function startNew(){
+ clearPerson()
+ $('customer').value='';$('phone').value=''
+ if($('detail')&&active[0]==='custom')$('detail').value=''
+ fields.custom='';live=true;tick();select(options[0]);$('customer').focus()
+}
+$('next').onclick=startNew
+tick();select(active);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
+const storageKey='growthdesk.salon.contacts.1'
+const shopKey=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+let originRecord=null
+function tell(id,text,err=false){$(id).className='result'+(err?' error':'');$(id).textContent=text}
+function readBook(){
+ const raw=localStorage.getItem(storageKey)
+ if(!raw)return {last:'',rows:[]}
+ const parsed=JSON.parse(raw)
+ if(!Array.isArray(parsed.rows)||!parsed.rows.every(r=>r&&['shop','name','phone','date','time'].every(k=>typeof r[k]==='string')&&r.name&&r.shop&&indiaNumber(r.phone)))throw new Error('Unrecognised list')
+ return parsed
+}
+function activeRows(db,shop){return db.rows.filter(r=>shopKey(r.shop)===shopKey(shop))}
+function writeBook(db,shop){
+ const raw=JSON.stringify({last:shop,rows:db.rows})
+ localStorage.setItem(storageKey,raw)
+ if(localStorage.getItem(storageKey)!==raw)throw new Error('Could not save')
+}
+function loadCounts(){
+ try{
+ const db=readBook(),rows=activeRows(db,$('shop').value)
+ $('showList').textContent='Customers ('+rows.length+')'
+ const names=$('salonNames');names.replaceChildren()
+ for(const title of new Set(db.rows.map(r=>r.shop))){
+ const node=document.createElement('option');node.value=title;names.append(node)
+ }
+ }catch{$('showList').textContent='Customers'}
+}
+function saveError(id){tell(id,'Saving is unavailable. Use a regular browser window with local storage enabled. Nothing was confirmed saved.',true)}
+function clearPerson(){
+ originRecord=null;$('saveOne').textContent='Save';tell('saveMsg','')
+}
+function saveOne(next){
+ const shop=$('shop').value.trim(),name=$('customer').value.trim(),phone=indiaNumber($('phone').value)
+ if(!shop)return bad('shop','Enter a salon name.')
+ if(!name)return bad('customer','Enter a name.')
+ if(!phone)return bad('phone','Enter a valid Indian mobile number.')
+ if(!localSelected())return bad('date','Choose a valid date and time.')
+ try{
+ const db=readBook(),rows=activeRows(db,shop)
+ const original=originRecord&&rows.find(r=>r.phone===originRecord)
+ const duplicate=rows.find(r=>r.phone===phone)
+ if(duplicate&&duplicate!==original){tell('saveMsg','This number is already saved for '+duplicate.name+'. Use Customers to edit that entry.',true);return}
+ if(originRecord&&!original){tell('saveMsg','This entry has changed. Reopen it from Customers.',true);return}
+ const record={shop,name,phone,date:$('date').value,time:$('time').value}
+ if(original)Object.assign(original,record);else db.rows.push(record)
+ writeBook(db,shop)
+ originRecord=phone;$('saveOne').textContent='Update'
+ if(next)startNew();else{live=false;updateTime()}
+ status('');loadCounts();tell('saveMsg',name+' saved. '+activeRows(db,shop).length+' in this salon.')
+ }catch{saveError('saveMsg')}
+}
+function chooseRecord(r){
+ $('book').close();startNew()
+ $('shop').value=r.shop;$('customer').value=r.name;$('phone').value=r.phone.slice(-10)
+ originRecord=r.phone;$('saveOne').textContent='Update';live=false;$('date').value=r.date;$('time').value=r.time
+ updateTime();loadCounts();tell('saveMsg','Saved details loaded. Tap Now to use the current date and time.')
+ $('customer').blur()
+}
+function removeRecord(r){
+ if(!confirm('Remove '+r.name+' from '+r.shop+' on this browser?'))return
+ try{
+ const db=readBook()
+ db.rows=db.rows.filter(x=>!(shopKey(x.shop)===shopKey(r.shop)&&x.phone===r.phone))
+ writeBook(db,r.shop)
+ if(originRecord===r.phone&&shopKey($('shop').value)===shopKey(r.shop))startNew()
+ loadCounts();refreshList();tell('bookMsg','Removed '+r.name+'.')
+ }catch{saveError('bookMsg')}
+}
+function refreshList(){
+ const out=$('records');out.replaceChildren()
+ const shop=$('bookShop').value.trim()
+ let rows
+ try{rows=activeRows(readBook(),shop)}catch{saveError('bookMsg');return}
+ const q=$('search').value.trim().toLowerCase(),digits=q.replace(/\D/g,'')
+ const found=rows.filter(r=>r.name.toLowerCase().includes(q)||(digits&&r.phone.includes(digits)))
+ found.sort((a,b)=>a.name.localeCompare(b.name))
+ $('savedCount').textContent=!shop?'Enter or choose a salon above.':!rows.length?'No customers saved for this salon yet.':!found.length?'No matching customers.':found.length+' of '+rows.length+' customers'
+ $('csv').disabled=rows.length===0
+ for(const r of found){
+ const row=document.createElement('div'),pick=document.createElement('button'),contact=document.createElement('span'),name=document.createElement('strong'),n=document.createElement('small'),load=document.createElement('span'),remove=document.createElement('button')
+ row.className='record';pick.type='button';name.textContent=r.name;n.textContent='+91 '+r.phone.slice(-10)+'  ·  '+r.date.split('-').reverse().join('/')+' '+r.time
+ load.textContent='Open';load.className='load';contact.append(name,n);pick.append(contact,load);pick.onclick=()=>chooseRecord(r)
+ remove.className='remove';remove.textContent='Delete';remove.type='button';remove.setAttribute('aria-label','Delete '+r.name);remove.onclick=()=>removeRecord(r)
+ row.append(pick,remove);out.append(row)
+ }
+}
+function mode(many){
+ $('lookup').hidden=many;$('pasteBlock').hidden=!many;$('bookTitle').textContent=many?'Add multiple customers':'Saved customers'
+ tell('bookMsg','');$('search').value=''
+ if(!many)refreshList()
+}
+function openBook(many){
+ $('bookShop').value=$('shop').value.trim()
+ mode(many);$('book').showModal()
+ $(!$('bookShop').value?'bookShop':many?'batchPhone':'search').focus()
+}
+function splitRow(line){
+ const cells=[];let val='',quote=false
+ for(let i=0;i<line.length;i++){
+ const c=line[i]
+ if(c==='"'){
+ if(quote&&line[i+1]==='"'){val+='"';i++}else quote=!quote
+ }else if(!quote&&',;\t'.includes(c)){cells.push(val.trim());val=''}else val+=c
+ }
+ cells.push(val.trim());return quote?[]:cells
+}
+function parseLine(line){
+ let cells=splitRow(line)
+ if(cells.length===1){
+ let pair=line.trim().match(/^(.+?)\s+(\+?\d[\d\s()-]{8,}\d)$/)
+ if(!pair)pair=line.trim().match(/^(\+?\d[\d\s()-]{8,}\d)\s+(.+)$/)
+ if(pair)cells=[pair[1].trim(),pair[2].trim()]
+ }
+ if(cells.length!==2&&cells.length!==4)return null
+ if(indiaNumber(cells[0])&&!indiaNumber(cells[1]))[cells[1],cells[0]]=[cells[0],cells[1]]
+ let [name,number,date,time]=cells;const phone=indiaNumber(number)
+ if(!name||name.length>56||!phone||indiaNumber(name))return null
+ if(cells.length===4){
+ const parsed=new Date(date+'T'+time+':00Z')
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!Number.isFinite(parsed.valueOf())||parsed.toISOString().slice(0,10)!==date)return null
+ }
+ return {name,phone,date,time}
+}
+function saveBatch(){
+ const shop=$('bookShop').value.trim()
+ if(!shop){$('bookShop').focus();return tell('bookMsg','Enter a salon name first.',true)}
+ const input=$('batchPhone').value.trim()
+ if(!input)return tell('bookMsg','Paste the names and numbers first.',true)
+ try{
+ const db=readBook(),known=new Set(activeRows(db,shop).map(r=>r.phone)),invalid=[]
+ let duplicates=0,added=0
+ const now=toLocal().toISOString()
+ for(const line of input.split(/\r\n|\n|\r/)){
+ if(!line.trim())continue
+ const cols=splitRow(line)
+ if(/^(customer name|customer|name)$/i.test(cols[0])&&/phone|mobile|whatsapp|number/i.test(cols[1]))continue
+ const c=parseLine(line)
+ if(!c){invalid.push(line);continue}
+ if(known.has(c.phone)){duplicates++;continue}
+ db.rows.push({shop,name:c.name,phone:c.phone,date:c.date||now.slice(0,10),time:c.time||now.slice(11,16)})
+ known.add(c.phone);added++
+ }
+ if(added){writeBook(db,shop);tell('saveMsg','')}
+ if(added&&shopKey($('shop').value)!==shopKey(shop)){$('shop').value=shop;startNew()}
+ loadCounts()
+ $('batchPhone').value=invalid.join('\n')
+ if(!invalid.length)mode(false)
+ tell('bookMsg',added+' saved · '+duplicates+' duplicate'+(duplicates===1?'':'s')+' skipped'+(invalid.length?' · '+invalid.length+' invalid. Fix the remaining lines above.':''),!!invalid.length)
+ }catch{saveError('bookMsg')}
+}
+function exportList(){
+ try{
+ const rows=activeRows(readBook(),$('bookShop').value)
+ if(!rows.length)return
+ const encode=v=>'"'+(/^[=+@-]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"'
+ const csv=['Name,Phone,Date,Time',...rows.map(r=>[r.name,r.phone,r.date,r.time].map(encode).join(','))].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='Salon-customers.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{tell('bookMsg','Export failed. Please check browser storage.',true)}
+}
+$('showList').onclick=()=>openBook(false)
+$('multiple').onclick=()=>openBook(true)
+$('saveOne').onclick=()=>saveOne(false)
+$('saveNext').onclick=()=>saveOne(true)
+$('closeBook').onclick=()=>$('book').close()
+$('pasteMany').onclick=()=>{mode(true);$('batchPhone').focus()}
+$('goList').onclick=()=>mode(false)
+$('search').oninput=refreshList
+$('bookShop').oninput=()=>{tell('bookMsg','');if(!$('lookup').hidden)refreshList()}
+$('fillBatch').onclick=saveBatch
+$('csv').onclick=exportList
+$('fileTrigger').onclick=()=>$('csvFile').click()
+$('csvFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{if(file.size>1000000)throw Error()
+ $('batchPhone').value=await file.text();tell('bookMsg','Check the rows, then click Save list.')}
+ catch{tell('bookMsg','Choose a readable CSV smaller than 1 MB.',true)}
+ e.target.value=''
+}
+$('shop').oninput=()=>{clearPerson();loadCounts()}
+$('form').addEventListener('input',()=>tell('saveMsg',''))
+try{$('shop').value=readBook().last||''}catch{saveError('saveMsg')}
+loadCounts();renderPreview()
+</script>
+</body>
+</html>
